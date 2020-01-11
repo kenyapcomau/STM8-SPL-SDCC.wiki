@@ -68,4 +68,49 @@ clean:
 
 Notice the pseudotarget %.flash. I can type `make blink.flash` and it will build if necessary, then download the program to my board.
 
+And here is blink.c. We divide the 16MHz to 500Hz because we have only an 8 bit counter in TIM4, and also because 500Hz will be used in a larger application as a tick for the display update and button sensing. To get 1Hz we count to 250 each interrupt and flip the bit each time the counter overflows.
+
+```
+#define STM8S103
+
+#include <stm8s_clk.h>
+#include <stm8s_tim4.h>
+#include <stm8s_itc.h>
+#include <stm8s_gpio.h>
+
+static uint8_t tim4_overflow = 0;
+
+void tim4_isr(void) __interrupt(ITC_IRQ_TIM4_OVF) {
+        tim4_overflow = 1;                              // set flag
+        TIM4_ClearITPendingBit(TIM4_IT_UPDATE);         // clear interrupt
+}
+
+int main()
+{
+        CLK_DeInit();
+        CLK_HSICmd(ENABLE);                             // internal oscillator
+        CLK_SYSCLKConfig(CLK_PRESCALER_HSIDIV1);        // 16MHz
+
+        TIM4_DeInit();
+        TIM4_TimeBaseInit(TIM4_PRESCALER_128, 249);     // freq = 500Hz
+        TIM4_ITConfig(TIM4_IT_UPDATE, ENABLE);          // update on overflow
+        TIM4_Cmd(ENABLE);
+
+        GPIO_Init(GPIOB, GPIO_PIN_5, GPIO_MODE_OUT_PP_LOW_SLOW);        // LED
+
+        enableInterrupts();                             // global interrupts
+
+        for (;;) {
+                for (uint8_t counter = 0; counter < 250; counter++) {
+                        // every 0.5 second flip the LED pin -> 1Hz
+                        if (counter == 0)
+                                GPIO_WriteReverse(GPIOB, GPIO_PIN_5);
+                        while (!tim4_overflow)          // busy wait for flag
+                                ;
+                        tim4_overflow = 0;              // clear flag
+                }
+        }
+}
+```
+
 kenyapcomau, 2020-01-11
