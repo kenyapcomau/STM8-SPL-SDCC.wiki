@@ -101,14 +101,13 @@ int main()
         enableInterrupts();                             // global interrupts
 
         for (;;) {
+                // every 0.5 second flip the LED pin -> 1Hz
                 for (uint8_t counter = 0; counter < 250; counter++) {
-                        // every 0.5 second flip the LED pin -> 1Hz
-                        if (counter == 0)
-                                GPIO_WriteReverse(GPIOB, GPIO_PIN_5);
                         while (!tim4_overflow)          // busy wait for flag
                                 ;
                         tim4_overflow = 0;              // clear flag
                 }
+                GPIO_WriteReverse(GPIOB, GPIO_PIN_5);
         }
 }
 ```
