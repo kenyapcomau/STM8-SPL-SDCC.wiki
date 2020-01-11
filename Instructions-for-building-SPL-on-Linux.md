@@ -80,7 +80,8 @@ And here is blink.c. We divide the 16MHz to 500Hz because we have only an 8 bit 
 
 static uint8_t tim4_overflow = 0;
 
-void tim4_isr(void) __interrupt(ITC_IRQ_TIM4_OVF) {
+void tim4_isr(void) __interrupt(ITC_IRQ_TIM4_OVF)
+{
         tim4_overflow = 1;                              // set flag
         TIM4_ClearITPendingBit(TIM4_IT_UPDATE);         // clear interrupt
 }
