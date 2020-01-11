@@ -1,1 +1,1 @@
-Instructions for building SPL on Linux
+[Instructions for building SPL on Linux](https://github.com/kenyapcomau/STM8-SPL-SDCC/wiki/Instructions-for-building-SPL-on-Linux)
