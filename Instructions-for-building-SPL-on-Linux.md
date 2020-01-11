@@ -65,3 +65,7 @@ blink.ihx:      blink.rel
 clean:
         rm -f *.asm *.cdb *.lk *.lst *.map *.mem *.rel *.rst *.sym
 ```
+
+Notice the pseudotarget %.flash. I can type `make blink.flash` and it will build if necessary, then download the program to my board.
+
+kenyapcomau, 2020-01-11
