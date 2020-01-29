@@ -113,4 +113,8 @@ int main()
 }
 ```
 
-kenyapcomau, 2020-01-11
+# API documentation
+
+The original sources from STM, linked to in the top paragraph above contain a couple of CHM files. CHM files are compressed HTML pages used by Windows programs to provide help. On Linux they can be viewed with the okular program and perhaps others. Just put them somewhere convenient for you and open them with okular when you want to browse the library API documentation.
+
+kenyapcomau, 2020-01-29
